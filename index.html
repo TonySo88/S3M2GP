@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Unit 1 Sprint 3 Module 2</title>
+</head>
+<body>
+    <h1>Advanced Functions Guided Project</h1>
+    <script>
+        // looping to achieve something
+        // [1, 2, 3, 4, 5] --> [1, 4, 9, 16, 25]
+        // let squareNums = function (nums) {
+        // **LOGIC HERE**
+        // } arrow function below
+        let squareNumsA = (nums) => {
+            let result = [];
+            for (let idx in nums) {
+                // can iterate through all situations or break early for specific situations
+                if (nums[idx] === 13) {
+                    return '13 freaks me out'
+                }
+                result.push(nums[idx] ** 2)
+            }
+            return result;
+        }
+
+        // looping through forEach method
+        // single argument doesn't require parenthesis 
+        let squareNumsB = nums => {
+            let result = [];
+        // array.forEach() {num => { psudocode for line below
+            nums.forEach(num => {
+                      // ^forEach takes a callback function as argument
+                result.push(num ** 2)
+            }) // ^ rest of the callback function
+            return result;
+            // can't break early like in the for loop above
+        }
+
+        // obtaining a new array with map method
+        let squareNumsC = nums => {
+        // no empty array declared because map will give us a new array by default
+        // let squared = nums.map(num => num ** 2) below refactored
+            let squared = nums.map(num => {
+                return num ** 2
+            })
+            return squared;
+            // no result array to return, so return the array that map creates, called squared
+        }
+
+        // filtering elements with teh filter method
+        // [{ topic: 'JS'}, { topic: 'React'}, { topic: 'Node' }]
+        let findJsArticles = articles => {
+            let filtered = articles.filter(article => { 
+                return article.topic === 'JS'
+             })
+             return filtered;
+        }
+
+        // using spread operator to work with an unknown number of arguments
+        let concatWords = (...words) => {// ... mandatory in spread operator
+                                  // however many arguments will be fed into array words
+            return words.join(' ')
+
+        }
+    </script>
+</body>
+</html>
